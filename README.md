@@ -32,5 +32,6 @@ This list will be added to the config.m file, where the dropped channels are to 
 
 <img width="872" height="437" alt="image" src="https://github.com/user-attachments/assets/b6d33502-f1ff-4403-b49c-77db37042077" />
 
-Within the config.m another setting needs to be changed for which a further analysis is to be run.
+Within the config.m another setting needs to be changed for which a further analysis is to be run, labelled here as the nav_channels.
+
 
