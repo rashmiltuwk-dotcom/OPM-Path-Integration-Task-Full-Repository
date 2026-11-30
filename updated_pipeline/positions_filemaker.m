@@ -58,7 +58,7 @@ cal.estimation.parallel     = false;
 cal.estimation.bootstrap    = 0;              % e.g. 100 adds std_pos/std_ori/std_gain (slow)
 % cal.coil_properties is not set -> SPM's built-in HALO geometry (16 coils)
 
-%% --- step 4: align HALO fit to MRI space ---
+%% --- step 3: align HALO fit to MRI space ---
 align.on              = true;
 align.method          = 'rigidreg';           % 'rigidreg' = spm_eeg_inv_rigidreg + iterative outlier rule
                                               % 'spm'      = SPM's align_positions (copy at bottom). On P001
@@ -85,16 +85,16 @@ out.mode    = 'HALO';                         % 'HALO' = halo_positions.tsv in o
                                               % 'CAD'  = CAD correction: flip X/Y directions of the turned
                                               %          sensors in cfg.cad_tsv and REPLACE that file
                                               %          (needs align.on and align.sensor_check = true)
-                                              % 'none' = diagnostic files only
+                                              % 'none' = no file (fit, checks and plot only)
 out.confirm = true;                           % 'CAD' only: ask in the Command Window before replacing
 
 %% --- optional: apply to experiment blocks (spm_opm_apply_calibration) ---
-apply.on        = false;                      % true = run step 5 (applies gains only)
+apply.on        = false;                      % true = run step 4 (applies gains only)
 apply.lvm_files = {};                         % full paths of the block .lvm files, e.g.
                                               % {fullfile(paths.root,'participant_001',...,'block01.lvm')}
 apply.prefix    = 'cal_';                     % SPM's prefix for the calibrated copy
 
-%% --- step 6: plot of sensor directions (plain MATLAB) ---
+%% --- step 5: plot of sensor directions (plain MATLAB) ---
 plt.directions = true;                        % false = no plot
 plt.frame      = 'mri';                       % 'mri' = aligned, with CAD for comparison
                                               % 'halo' = raw fit, HALO-board frame
@@ -143,10 +143,7 @@ S.D = D_halo;
 % S.output_filename left unset: SPM writes it with writetable, which is blocked on this PC
 [cal_D_halo, positions] = spm_opm_calibrate_from_coils(S);
 
-%% 3. Save the fitted table (HALO-board coordinates, mm; gain = factor to multiply data by)
-spm_save(fullfile(cfg.out_dir, 'halo_raw_positions.tsv'), table2struct(positions, 'ToScalar', true));
-
-%% 4. Align HALO fit -> MRI space
+%% 3. Align HALO fit -> MRI space
 % The HALO fit gives positions/directions relative to the HALO board. The CAD file
 % gives them in MRI space. Both describe the same channels, so we find the one
 % rigid move (rotation + shift, no stretching) that puts the HALO channels on top of
@@ -168,7 +165,7 @@ T.name = cellstr(T.name);
 sensH = extractAfter(string(T.name), 1);
 
 % ---- which HALO fits are usable -------------------------------------------------
-% Decided once here; the alignment (step 4) and the plot (step 6) both use 'use'.
+% Decided once here; the alignment (step 3) and the plot (step 5) both use 'use'.
 % SPM searches for each sensor inside pos_bounds and widens the box when a fit hits
 % its edge, so some fits end up metres away (P001: sensors 20, 22). They are removed
 % before aligning because one far-away point would drag a least-squares fit.
@@ -315,10 +312,6 @@ if align.on
     A{useCAD,  {'Ox','Oy','Oz'}} =  Dc(useCAD, :);    % -> CAD direction
     A{flipCAD, {'Ox','Oy','Oz'}} = -Dc(flipCAD, :);   % -> reversed CAD direction
     A.gain(~good) = 1;                            % unreliable fit -> no gain correction (x1)
-    % Record where each direction came from (written to halo_aligned_positions.tsv).
-    A.direction = repmat({'HALO'}, height(A), 1);
-    A.direction(useCAD)  = {'CAD'};
-    A.direction(flipCAD) = {'CAD flipped'};
     % NOTE: these counts include channels of failed sensors, which are removed next.
     fprintf('\nDirection checks : %d channels CAD (bad gain), %d channels CAD flipped (turned sensor)\n', ...
         sum(useCAD), sum(flipCAD));
@@ -328,9 +321,6 @@ if align.on
     % Failed sensors are dropped from the HALO table, so in the full file below they
     % keep their CAD position and directions.
     A = A(~ismember(sA, failedSens), :);
-
-    % HALO channels that passed everything, in MRI space, with the 'direction' column.
-    spm_save(fullfile(cfg.out_dir, 'halo_aligned_positions.tsv'), table2struct(A, 'ToScalar', true));
 
     % ---- final summary (printing only) -----------------------------------------------
     % Channels whose final direction points more than 90 deg away from CAD
@@ -423,7 +413,7 @@ if align.on
     end
 end
 
-%% 5. Optional: apply to experiment blocks
+%% 4. Optional: apply to experiment blocks
 % Loads each experiment recording with the positions file (geometry), then lets SPM
 % multiply each channel by its checked HALO gain (gain = 1 for unreliable fits).
 % Off by default. Before using: SPM takes gains in table order but finds the data
@@ -451,7 +441,7 @@ if apply.on
     end
 end
 
-%% 6. Plot sensor directions (display only: draws the tables, changes nothing)
+%% 5. Plot sensor directions (display only: draws the tables, changes nothing)
 if plt.directions
     % Choose what to draw.
     if strcmp(plt.frame, 'mri')
