@@ -20,7 +20,7 @@ Also note, the dead channels below will be removed as well.
 
 *AFTER*
 
-<img width="702" height="628" alt="Screenshot 2026-11-30 113933" src="https://github.com/user-attachments/assets/e4647c5f-1c56-493b-ac0c-6501c6462a25" />
+<img width="702" height="628" alt="Screenshot 2026-11-30 114616" src="https://github.com/user-attachments/assets/344db4ca-e895-4374-a4c4-90e5882beb31" />
 
 After you are done, close out of the window. The command window will give you the bad channel list, that you will use to exclude sensors.
 
