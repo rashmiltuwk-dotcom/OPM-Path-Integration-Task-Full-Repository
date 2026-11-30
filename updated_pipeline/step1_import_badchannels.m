@@ -1,7 +1,7 @@
 %% step1_import_badchannels.m
 % Finds this participant's block .lvm (searching data_dir and its subfolders),
 % imports it with spm_opm_create and plots the PSD before any cleaning.
-% Run through run_pipeline.m, which sets subj and blockNum.
+% Run through run_preprocessing.m, which sets subj and blockNum.
 
 spm('defaults', 'eeg')
 addpath(fullfile(spm('dir'), 'toolbox', 'MEEGtools'))
@@ -9,9 +9,9 @@ addpath(fullfile(spm('dir'), 'toolbox', 'DAiSS'))
 addpath(fullfile(spm('dir'), 'external', 'fieldtrip'))
 ft_defaults
 
-%% Participant and block come from run_pipeline.m (nothing to edit here)
+%% Participant and block come from run_preprocessing.m (nothing to edit here)
 if ~exist('subj', 'var') || ~exist('blockNum', 'var')
-    error('step1:notSet', 'subj and blockNum are not set. Run this through run_pipeline.m.');
+    error('step1:notSet', 'subj and blockNum are not set. Run this through run_preprocessing.m.');
 end
 cfg = config(upper(subj));   % settings for THIS participant ('p002' -> config('P002'))
 
@@ -57,8 +57,10 @@ if ~isfile(lvmFile)
     error('step1:missingLVM', '.lvm file not found: %s', lvmFile);
 end
 
-%% Positions file (see find_positions_file.m)
-positionsFile = find_positions_file(subj, blockNum, cfg);
+%% Positions file: set by run_preprocessing.m from the geometry chosen there (CAD / HALO)
+if ~exist('positionsFile', 'var') || ~isfile(positionsFile)
+    error('step1:noPositions', 'positionsFile is not set or does not exist. Run this through run_preprocessing.m.');
+end
 
 fprintf('Using LVM file:       %s\n', lvmFile);
 fprintf('Using positions file: %s\n', positionsFile);
