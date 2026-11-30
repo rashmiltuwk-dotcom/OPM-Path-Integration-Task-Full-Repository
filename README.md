@@ -1,4 +1,4 @@
-Repository has multiple components, older files that are kept for record keeping will be labelled (NAME)_DO_NOT_USE.
+<img width="702" height="628" alt="Screenshot 2026-11-30 113551" src="https://github.com/user-attachments/assets/c9017a8a-d07b-45b6-87e1-739ce00a2100" />Repository has multiple components, older files that are kept for record keeping will be labelled (NAME)_DO_NOT_USE.
 
 Main focus of repository:
 
@@ -12,3 +12,4 @@ psd_noise: USED TO DETECT BAD CHANNELS.
 
 Example shown before:
 
+<img width="702" height="628" alt="Screenshot 2026-11-30 113551" src="https://github.com/user-attachments/assets/16cd49a3-4804-43fc-9769-bdf67e9be9d8" />
