@@ -36,4 +36,6 @@ This list will be added to the config.m file, where the dropped channels are to 
 
 Within the config.m another setting needs to be changed for which a further analysis is to be run, labelled here as the nav_channels; run nav_channel_trigger.m to indicate which analogue channels are relevant for the analysis.
 
-After triggers are set, the HALO positions.tsv is to be made. In order to do so, direct the file pathing to the appropriate file pathing:
+After triggers are set, the HALO positions.tsv is to be made. In order to do so, direct the file pathing to the appropriate file pathing at the top:
+
+
