@@ -1,12 +1,5 @@
 function cfg = config(participant)
-% config  Settings for the OPM analysis, for EVERY participant.
-%
-%   cfg = config()        P001, with the same fields as before -> existing scripts unchanged
-%   cfg = config('P002')  the same fields, filled in for P002
-%
-%   cfg.participants      every participant's information (paths, blocks, positions,
-%                         HALO, MRI, bad channels, ...). To add a participant: copy a
-%                         block in PARTICIPANTS and edit it. Unknown items stay '' / {}.
+
 
 if nargin < 1 || isempty(participant), participant = 'P001'; end
 
@@ -18,7 +11,7 @@ if nargin < 1 || isempty(participant), participant = 'P001'; end
 %   behav_dir           folder holding the *_MasterData.mat files
 %   n_blocks            number of blocks
 %   cad_tsv             design positions file (from table_of_info)
-%   halo_tsv            HALO-corrected positions, made separately with halo_spm_config.m
+%   halo_tsv            HALO-corrected positions, made separately with positions_filemaker.m
 %   noise_lvm           the empty-room noise recording ('' if none)
 %   mri                 structural MRI matching the scannercast ('' if not available)
 %   sensors_prealigned  true if cad_tsv is already in the MRI's space
