@@ -2,7 +2,7 @@ clearvars; close all
 
 %% =============================== CONFIG ===============================
 %% --- participant ---
-participant = 'P001';        % 'P000' | 'P001' | 'P002'
+participant = 'P001';
 
 %% --- paths ---
 paths.spm  = 'C:\Users\rashm\Documents\spm';
@@ -14,17 +14,20 @@ switch participant
             'Halo_14-08-2026_09-53-37', 'Halo_14-08-2026_09-53-37_array1.lvm');
         cfg.cad_tsv  = fullfile(paths.root, 'human_pilot', 'temporary', 'P000_positions.tsv');
         cfg.out_dir  = fullfile(paths.root, 'human_pilot', 'temporary', 'halo_spm');
+        cfg.halo_tsv = fullfile(cfg.out_dir, 'halo_positions.tsv');   % OUTPUT (out.mode = 'HALO'); = p.halo_tsv in config.m
     case 'P001'
         cfg.halo_lvm = fullfile(paths.root, 'participant_001', 'Neural_Data_001_001', ...
             'Halo_21-10-2026_10-08-54', 'Halo_21-10-2026_10-08-54_array1.lvm');
         cfg.cad_tsv  = fullfile(paths.root, 'participant_001', 'Neural_Data_001_001', ...
             'scannercast', 'P001_positions.tsv');
         cfg.out_dir  = fullfile(paths.root, 'participant_001', 'temporary', 'halo_spm');
+        cfg.halo_tsv = fullfile(cfg.out_dir, 'halo_positions.tsv');   % OUTPUT (out.mode = 'HALO'); = p.halo_tsv in config.m
     case 'P002'
         cfg.halo_lvm = fullfile(paths.root, 'participant_002', ...
             'Halo_17-11-2026_17-08-44', 'Halo_17-11-2026_17-08-44_array1.lvm');
         cfg.cad_tsv  = fullfile(paths.root, 'participant_002', 'temporary', 'P002_positions.tsv');
         cfg.out_dir  = fullfile(paths.root, 'participant_002', 'temporary', 'halo_spm');
+        cfg.halo_tsv = fullfile(cfg.out_dir, 'halo_positions.tsv');   % OUTPUT (out.mode = 'HALO'); = p.halo_tsv in config.m
     otherwise
         error('Unknown participant ''%s''. Add a case for it in the paths block.', participant);
 end
@@ -80,7 +83,7 @@ align.max_axis_deg    = 30;                   %  - a good axis > this from CAD (
                                               %    or X and Y disagreeing = failed sensor -> all CAD
 
 %% --- output: which positions file to make ---
-out.mode    = 'HALO';                         % 'HALO' = halo_positions.tsv in out_dir: every CAD channel,
+out.mode    = 'HALO';                         % 'HALO' = write cfg.halo_tsv: every CAD channel,
                                               %          HALO where it passed (CAD file untouched)
                                               % 'CAD'  = CAD correction: flip X/Y directions of the turned
                                               %          sensors in cfg.cad_tsv and REPLACE that file
@@ -339,7 +342,7 @@ if align.on
         C = P(:, geom);
         [isA, j] = ismember(C.name, A.name);      % isA: channel has a HALO row; j: which row
         C{isA, {'Px','Py','Pz','Ox','Oy','Oz'}} = A{j(isA), {'Px','Py','Pz','Ox','Oy','Oz'}};
-        spm_save(fullfile(cfg.out_dir, 'halo_positions.tsv'), table2struct(C, 'ToScalar', true));
+        spm_save(cfg.halo_tsv, table2struct(C, 'ToScalar', true));
         fprintf('halo_positions   : %d channels (%d HALO, %d CAD)\n', height(C), sum(isA), sum(~isA));
     end
 
@@ -422,7 +425,7 @@ if apply.on
     assert(align.on, 'apply.on needs align.on = true (it uses the checked gains).');
     blockPositions = cfg.cad_tsv;                 % fall back to CAD geometry ...
     if strcmp(out.mode, 'HALO')
-        blockPositions = fullfile(cfg.out_dir, 'halo_positions.tsv');   % ... else HALO geometry
+        blockPositions = cfg.halo_tsv;                % ... else HALO geometry
     end
     for i = 1:numel(apply.lvm_files)
         S = [];
