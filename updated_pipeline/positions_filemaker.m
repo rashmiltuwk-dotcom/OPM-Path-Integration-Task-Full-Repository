@@ -12,7 +12,7 @@ switch participant
     case 'P000'
         cfg.halo_lvm = fullfile(paths.root, 'human_pilot', 'human_pilot_neural_data', ...
             'Halo_CENSORED', 'Halo_CENSORED_array1.lvm');
-        cfg.cad_tsv  = fullfile(paths.root, 'human_pilot', 'temporary', 'P000_positions_renumbered.tsv');
+        cfg.cad_tsv  = fullfile(paths.root, 'human_pilot', 'temporary', 'P000_positions.tsv');
         cfg.out_dir  = fullfile(paths.root, 'human_pilot', 'temporary', 'halo_spm');
     case 'P001'
         cfg.halo_lvm = fullfile(paths.root, 'participant_001', 'Neural_Data_001_001', ...
