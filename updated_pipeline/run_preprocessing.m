@@ -1,26 +1,10 @@
-% Outputs, CAD and HALO kept apart:
-%   <out_dir>/CAD/preprocessed/prep_cad_<subj>_blockNN.mat
-%   <out_dir>/HALO/calibration/halo_positions.tsv     (+ raw/aligned tables, QC plot)
-%   <out_dir>/HALO/preprocessed/prep_halo_<subj>_blockNN.mat
-%
-%   stage 'halo' : halo_stage.m -> <out_dir>/HALO/calibration/halo_positions.tsv
-%   stage 'prep' : per block: step1_import_badchannels -> step2_psdcheck ->
-%                  step3_filter_psd -> step4_amm_psd, with the chosen geometry.
-%                  Only the final file (after AMM) is kept:
-%                  <out_dir>/<geometry>/preprocessed/prep_<geometry>_<subj>_blockNN.mat
-%                  Intermediate files go to a temporary folder that is always deleted.
-
 clearvars; close all
 
 %% ===================== SETTINGS =====================
 RUN.participants = {'P001'};     % e.g. {'P001','P002'}, or 'all'
 RUN.blocks       = [];           % [] = every block of each participant (n_blocks in config.m)
-RUN.geometry     = 'HALO';       % 'CAD' (as designed) | 'HALO' (HALO-corrected)
+RUN.geometry     = 'HALO';       % 'CAD' (p.cad_tsv) | 'HALO' (p.halo_tsv)
 
-RUN.stages.halo  = true;         % make HALO positions (needed for geometry 'HALO')
-RUN.stages.prep  = true;         % steps 1-4 for every block
-
-RUN.redo_halo    = false;        % false = reuse halo_positions.tsv if it already exists
 RUN.overwrite    = false;        % false = skip blocks whose final prep file already exists
 RUN.saveFinal    = true;         % true = save ONLY the final preprocessed file; false = save nothing
 RUN.pause        = false;        % true = wait for Enter after each step (to look at the PSDs)
@@ -51,26 +35,19 @@ for ip = 1:numel(RUN.participants)
     assert(isfield(RUN.cfgAll.participants, pid), 'Unknown participant %s (not in config.m).', pid);
     ps  = RUN.cfgAll.participants.(pid);
     need = {};                                                  % {label, path, isFolder}
-    if RUN.stages.prep
-        need(end+1, :) = {'data_dir',  ps.data_dir,  true};
-        need(end+1, :) = {'behav_dir', ps.behav_dir, true};
-        if strcmp(RUN.geometry, 'CAD'), need(end+1, :) = {'cad_tsv', ps.cad_tsv, false}; end
-        b = RUN.blocks;  if isempty(b), b = 1:ps.n_blocks; end
-        if any(b > ps.n_blocks)
-            RUN.problems{end+1} = sprintf('%s: block(s) %s above n_blocks = %d', pid, mat2str(b(b > ps.n_blocks)), ps.n_blocks);
-        end
-        if isempty(ps.dropped_channels)
-            warning('%s: dropped_channels is empty in config.m - no channels will be dropped.', pid);
-        end
+    need(end+1, :) = {'data_dir',  ps.data_dir,  true};
+    need(end+1, :) = {'behav_dir', ps.behav_dir, true};
+    if strcmp(RUN.geometry, 'CAD')
+        need(end+1, :) = {'cad_tsv',  ps.cad_tsv,  false};
+    else
+        need(end+1, :) = {'halo_tsv', ps.halo_tsv, false};
     end
-    if RUN.stages.halo || (RUN.stages.prep && strcmp(RUN.geometry, 'HALO'))
-        haloTsv = fullfile(ps.out_dir, 'HALO', 'calibration', 'halo_positions.tsv');
-        if RUN.stages.halo
-            need(end+1, :) = {'halo_lvm', ps.halo_lvm, false};
-            need(end+1, :) = {'cad_tsv',  ps.cad_tsv,  false};
-        elseif ~isfile(haloTsv)
-            RUN.problems{end+1} = sprintf('%s: geometry HALO but no %s (turn on stages.halo)', pid, haloTsv);
-        end
+    b = RUN.blocks;  if isempty(b), b = 1:ps.n_blocks; end
+    if any(b > ps.n_blocks)
+        RUN.problems{end+1} = sprintf('%s: block(s) %s above n_blocks = %d', pid, mat2str(b(b > ps.n_blocks)), ps.n_blocks);
+    end
+    if isempty(ps.dropped_channels)
+        warning('%s: dropped_channels is empty in config.m - no channels will be dropped.', pid);
     end
     for k = 1:size(need, 1)
         if isempty(need{k, 2})
@@ -85,7 +62,7 @@ end
 if ~isempty(RUN.problems)
     error('Nothing was run. Fix these in config.m first:\n  %s', strjoin(RUN.problems, '\n  '));
 end
-clear pid ps need b k haloTsv
+clear pid ps need b k
 
 %% ===================== RUN =====================
 prep = [];
@@ -96,21 +73,8 @@ for ip = 1:numel(RUN.participants)
     fprintf('\n#################### %s ####################\n', RUN.pid);
     if ~isfolder(RUN.ps.out_dir), mkdir(RUN.ps.out_dir); end
 
-    %% ---------- stage: HALO ----------
-    RUN.haloDir = fullfile(RUN.ps.out_dir, 'HALO', 'calibration');
-    RUN.haloTsv = fullfile(RUN.haloDir, 'halo_positions.tsv');
-    if RUN.stages.halo
-        if isfile(RUN.haloTsv) && ~RUN.redo_halo
-            fprintf('HALO: using existing %s (set RUN.redo_halo = true to remake)\n', RUN.haloTsv);
-        else
-            RUN.haloTsv = halo_stage(RUN.ps, RUN.cfg.halo, RUN.haloDir);
-        end
-    end
-
-    if ~RUN.stages.prep, continue, end
-
-    %% ---------- stage: preprocessing (steps 1-4 per block) ----------
-    if strcmp(RUN.geometry, 'CAD'), RUN.positions = RUN.ps.cad_tsv; else, RUN.positions = RUN.haloTsv; end
+    %% ---------- preprocessing (steps 1-4 per block) ----------
+    if strcmp(RUN.geometry, 'CAD'), RUN.positions = RUN.ps.cad_tsv; else, RUN.positions = RUN.ps.halo_tsv; end
     RUN.tag      = lower(RUN.geometry);
     RUN.finalDir = fullfile(RUN.ps.out_dir, RUN.geometry, 'preprocessed');   % CAD and HALO kept apart
     if ~isfolder(RUN.finalDir), mkdir(RUN.finalDir); end
