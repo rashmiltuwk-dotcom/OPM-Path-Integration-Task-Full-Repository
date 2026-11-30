@@ -6,3 +6,9 @@ updated_pipeline:
 
 Used for neural analysis preprocessing, some steps are to be done manually:
 
+STEP ONE:
+
+psd_noise: USED TO DETECT BAD CHANNELS.
+
+Example shown before:
+
