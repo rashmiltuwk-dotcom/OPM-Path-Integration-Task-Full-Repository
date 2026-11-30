@@ -10,6 +10,12 @@ STEP ONE:
 
 psd_noise: USED TO DETECT BAD CHANNELS.
 
-Example shown before:
+Drag your mouse over the channels highlighted in black, this can be as conservative or liberal as you would like but you have to remove all the noisy channels.
+
+Also note, the dead channels below will be removed as well.
+
+*BEFORE*
 
 <img width="702" height="628" alt="Screenshot 2026-11-30 113551" src="https://github.com/user-attachments/assets/16cd49a3-4804-43fc-9769-bdf67e9be9d8" />
+
+*AFTER*
