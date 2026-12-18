@@ -58,11 +58,12 @@ cfg.standWin   = 0.5;   % s, end of navigation used for the standing position
 %% ====================================================
 
 pid = lower(pid);
+if ~exist('ft_warning','file'), spm('defaults','eeg'); end   % SPM's FieldTrip parts, needed by spm_eeg_load
 if nargin < 2 || isempty(blocks), blocks = P.(pid).blocks; end
 Ph = read_phases(cfg.phases);
 rows = {};
 for b = blocks
-    f = sprintf(P.(pid).prep, b);
+    f = strrep(P.(pid).prep, '%02d', sprintf('%02d', b));   % (sprintf would read the \ in the path as escapes)
     if ~isfile(f), fprintf('%s block %d: no preprocessed file, skipped\n', pid, b); continue, end
     B   = load_block(motive_file(P.(pid).motive, b), cfg);           % Motive, filled
     ph  = Ph(strcmp({Ph.participant}, pid) & [Ph.block] == b);
@@ -78,6 +79,7 @@ for b = blocks
 end
 names = {'participant','block','trial','attempt','status','class','position', ...
          'start_sample','end_sample','phase_on_sample','phase_off_sample','distance_m','file'};
+if isempty(rows), warning('make_walk_events:none', 'No walks written for %s.', pid); T = []; return, end
 T = cell2table(rows, 'VariableNames', names);
 if ~exist(cfg.out,'dir'), mkdir(cfg.out); end
 outFile = fullfile(cfg.out, sprintf('walk_events_meg_samples_%s.csv', pid));
