@@ -302,7 +302,7 @@ for ci = 1:length(close_onsets)
         coincidence_sample = round((close_onsets(ci) + open_onsets(match)) / 2);
         span_lo = min(close_onsets(ci), open_onsets(match));
         span_hi = max(close_onsets(ci), open_onsets(match));
-        in_span = find(valid_events(:,1) >= span_lo & valid_events(:,1) <= span_hi);
+        in_span = find(valid_events(:,1) >= span_lo - cfg.simultaneous_tol & valid_events(:,1) <= span_hi + cfg.simultaneous_tol);
 
         if abs(coincidence_sample - t_zero) <= cfg.simultaneous_tol
             remove_rows = [remove_rows; in_span]; %#ok<AGROW>
