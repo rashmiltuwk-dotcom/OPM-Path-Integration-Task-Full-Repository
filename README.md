@@ -1,4 +1,4 @@
-Repository has multiple components, older files that are kept for record keeping will be labelled (NAME)_DO_NOT_USE.
+Repository has multiple components, older files that are kept for record keeping will be stored within archive.
 
 Main focus of repository:
 
