@@ -79,7 +79,7 @@ cfg.positions_pattern = '*positions.tsv';
 % individual structural scan is not cost-effective before confirming
 % the paradigm itself works). cfg.mri_pattern (per-subject '%s_T1.nii')
 % REMOVED — no per-subject MRI file is expected to exist.
-% CHANGED: now using the REAL individual MRI (received 17/08/2026),
+% CHANGED: now using the REAL individual MRI (received CENSORED),
 % not the generic avg152T1 template — genuine subject-specific
 % anatomy, finally available. cfg.template_mri name kept for now to
 % avoid renaming everywhere it's referenced in coregister_subject.m.
