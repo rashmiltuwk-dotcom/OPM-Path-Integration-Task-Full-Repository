@@ -32,7 +32,7 @@ function T = make_walk_events(pid, blocks)
 
 %% ===================== SETTINGS =====================
 root = 'C:\Users\rashm\Documents\opm_pi';
-work = fullfile(root,'participant_003','behavioural_rerun_20261211','all_participants','navigation_yaw_matlab');
+work = fullfile(root,'participant_003','behavioural_rerun_CENSORED','all_participants','navigation_yaw_matlab');
 cfg.phases = fullfile(work,'walk_phases_motive_clock.csv');   % phase times on the Motive clock
 cfg.out    = fullfile(work,'meg_events');
 P.p001 = struct('prep', fullfile(root,'participant_001','temporary','pipeline','HALO','preprocessed','prep_halo_p001_block%02d.mat'), ...

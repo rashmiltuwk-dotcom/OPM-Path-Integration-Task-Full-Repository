@@ -2,7 +2,7 @@
 %
 % Unaffected by the filter/AMM reorder — must always happen on raw,
 % completely unprocessed D.
-% UPDATED 23-10-2026: also returns audio_events and navigation_events
+% UPDATED CENSORED: also returns audio_events and navigation_events
 [trl, conditionlabels, trial_status, trial_meta, timeRelSec, t_zero, trial_end_samples, audio_events, navigation_events] = ...
     build_trial_structure(D, lvmFile, cfg);
 

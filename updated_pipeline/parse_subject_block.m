@@ -74,7 +74,7 @@ end
 
 %% Cross-check against the enclosing folder name, if it looks like a
 %% simple participant identifier (e.g. 'p001' or 'P001', nothing else).
-%% Real folders seen so far (e.g. 'P_001_001_neural_14-08-2026_13-11-12')
+%% Real folders seen so far (e.g. 'P_001_001_neural_CENSORED')
 %% do NOT match this simple pattern, so the check is correctly skipped
 %% for them — same "only check if it looks like one" behaviour as
 %% before, unchanged.

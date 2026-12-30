@@ -111,7 +111,7 @@ cfg.cond_labels = {'Close Eyes','Stationary','Physical Walk', ...
 cfg.simultaneous_tol = 10;
 
 %% ---- Audio response (T2 + T10 (+ T3) together, no phase channel) ----
-% Measured 21-10-2026: T2+T3+T10, 81-166 ms (mean ~111), 3 per trial:
+% Measured CENSORED: T2+T3+T10, 81-166 ms (mean ~111), 3 per trial:
 % end of T6, end of T9, and just before Open Eyes. T3 fires with EVERY
 % trigger, so it is ignored when deciding "nothing else fired".
 cfg.audio_channels     = {'T2','T10'};

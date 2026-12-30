@@ -12,7 +12,7 @@ function [trl, conditionlabels, trial_status, trial_meta, timeRelSec, t_zero, tr
 % UPDATED: trial_meta now also carries Position (taken as-is from
 % MasterData).
 %
-% AUDIO: audio response events. MEASURED on the 21-10-2026 session:
+% AUDIO: audio response events. MEASURED on the CENSORED session:
 % the audio response is T2 + T10 (+ T3) rising together, ~81-166 ms wide,
 % 3 per trial (end of T6, end of T9, just before Open Eyes). T3 fires
 % alongside EVERY trigger, so "nothing else fired" is checked against the

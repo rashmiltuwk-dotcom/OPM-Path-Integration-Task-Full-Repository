@@ -5,7 +5,7 @@ spm('defaults', 'eeg')
 addpath(fullfile(spm('dir'), 'toolbox', 'MEEGtools'))
 
 % load the noise recording
-D = spm_eeg_load('C:/Users/rashm/Documents/opm_pi/participant_001/Neural_Data_001_001/Noise_21-10-2026_10-02-05/Noise_21-10-2026_10-02-05_array1.mat');
+D = spm_eeg_load('C:/Users/rashm/Documents/opm_pi/participant_001/Neural_Data_001_001/Noise_CENSORED/Noise_CENSORED_array1.mat');
 
 % PSD with interactive selection
 S = [];

@@ -9,7 +9,7 @@ function positionsFile = find_positions_file(subj, blockNum, cfg)
 % Output:
 %   positionsFile - full path to the matched positions .tsv file
 %
-% UPDATED 23-10-2026: searches cfg.root AND its subfolders (positions
+% UPDATED CENSORED: searches cfg.root AND its subfolders (positions
 % files made by info2pos_neuro1 land in the Halo_* folder). A file with
 % no block number in its name (e.g. P001_positions.tsv) is treated as
 % covering the whole session. Files with 'backup' in the name are ignored.

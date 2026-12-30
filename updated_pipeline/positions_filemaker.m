@@ -11,20 +11,20 @@ paths.root = 'C:\Users\rashm\Documents\opm_pi';
 switch participant
     case 'P000'
         cfg.halo_lvm = fullfile(paths.root, 'human_pilot', 'human_pilot_neural_data', ...
-            'Halo_14-08-2026_09-53-37', 'Halo_14-08-2026_09-53-37_array1.lvm');
+            'Halo_CENSORED', 'Halo_CENSORED_array1.lvm');
         cfg.cad_tsv  = fullfile(paths.root, 'human_pilot', 'temporary', 'P000_positions.tsv');
         cfg.out_dir  = fullfile(paths.root, 'human_pilot', 'temporary', 'halo_spm');
         cfg.halo_tsv = fullfile(cfg.out_dir, 'halo_positions.tsv');   % OUTPUT (out.mode = 'HALO'); = p.halo_tsv in config.m
     case 'P001'
         cfg.halo_lvm = fullfile(paths.root, 'participant_001', 'Neural_Data_001_001', ...
-            'Halo_21-10-2026_10-08-54', 'Halo_21-10-2026_10-08-54_array1.lvm');
+            'Halo_CENSORED', 'Halo_CENSORED_array1.lvm');
         cfg.cad_tsv  = fullfile(paths.root, 'participant_001', 'Neural_Data_001_001', ...
             'scannercast', 'P001_positions.tsv');
         cfg.out_dir  = fullfile(paths.root, 'participant_001', 'temporary', 'halo_spm');
         cfg.halo_tsv = fullfile(cfg.out_dir, 'halo_positions.tsv');   % OUTPUT (out.mode = 'HALO'); = p.halo_tsv in config.m
     case 'P002'
         cfg.halo_lvm = fullfile(paths.root, 'participant_002', ...
-            'Halo_17-11-2026_17-08-44', 'Halo_17-11-2026_17-08-44_array1.lvm');
+            'Halo_CENSORED', 'Halo_CENSORED_array1.lvm');
         cfg.cad_tsv  = fullfile(paths.root, 'participant_002', 'temporary', 'P002_positions.tsv');
         cfg.out_dir  = fullfile(paths.root, 'participant_002', 'temporary', 'halo_spm');
         cfg.halo_tsv = fullfile(cfg.out_dir, 'halo_positions.tsv');   % OUTPUT (out.mode = 'HALO'); = p.halo_tsv in config.m
